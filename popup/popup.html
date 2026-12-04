@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../ui.css">
+</head>
+<body class="popup">
+  <header>
+    <img src="../icons/icon.svg" alt="" width="22" height="22">
+    <h1>Windowed Fullscreen</h1>
+  </header>
+
+  <p id="status" class="status">Checking…</p>
+  <button id="toggle" class="primary" disabled>Enter windowed fullscreen</button>
+
+  <label class="row"><input type="checkbox" id="autoEnable"><span>Auto-enable on video pages</span></label>
+  <label class="row"><input type="checkbox" id="showPlayerButton"><span>Show button in the player</span></label>
+
+  <footer>
+    <span id="hint" class="muted"></span>
+    <a href="#" id="openOptions">Settings</a>
+  </footer>
+
+  <script src="../defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

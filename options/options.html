@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="../ui.css">
+</head>
+<body class="options">
+  <header>
+    <img src="../icons/icon.svg" alt="" width="22" height="22">
+    <h1>Windowed Fullscreen — Settings</h1>
+  </header>
+
+  <label class="row">
+    <input type="checkbox" id="autoEnable">
+    <span>Auto-enable on video pages<small>Re-engages every time you open a video.</small></span>
+  </label>
+
+  <label class="row">
+    <input type="checkbox" id="showPlayerButton">
+    <span>Show button in the player control bar<small>Sits next to the fullscreen button.</small></span>
+  </label>
+
+  <label class="row">
+    <input type="checkbox" id="shortcutEnabled">
+    <span>In-page keyboard shortcut</span>
+  </label>
+
+  <label class="row indent">
+    <span>Shortcut key</span>
+    <input type="text" id="shortcutKey" maxlength="1" spellcheck="false">
+  </label>
+  <p id="keyWarning" class="warn"></p>
+
+  <label class="row">
+    <input type="checkbox" id="exitOnEsc">
+    <span>Exit with <kbd>Esc</kbd></span>
+  </label>
+
+  <label class="row">
+    <input type="checkbox" id="restoreScroll">
+    <span>Restore scroll position on exit</span>
+  </label>
+
+  <p class="muted">Global shortcut (change it in <code>about:addons</code> → ⚙ → Manage Extension Shortcuts): <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></p>
+
+  <footer>
+    <span id="saved" class="saved"></span>
+    <button id="reset">Reset to defaults</button>
+  </footer>
+
+  <script src="../defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

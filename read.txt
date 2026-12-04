@@ -1,0 +1,16 @@
+youtube-windowed-fullscreen/
+├── manifest.json
+├── defaults.js
+├── background.js
+├── ui.css
+├── icons/
+│   └── icon.svg
+├── content/
+│   ├── content.css
+│   └── content.js
+├── popup/
+│   ├── popup.html
+│   └── popup.js
+└── options/
+    ├── options.html
+    └── options.js

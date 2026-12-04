@@ -1,0 +1,88 @@
+/* ============ YouTube Windowed Fullscreen ============ */
+
+/* 1. Freeze the page behind the player */
+html.ytwfs-on,
+html.ytwfs-on body {
+  overflow: hidden !important;
+}
+html.ytwfs-on {
+  scrollbar-width: none !important;
+}
+
+/* 2. Kill containing blocks / clipping contexts above the player,
+      otherwise position:fixed would be relative to a parent, not the window */
+html.ytwfs-on ytd-app,
+html.ytwfs-on #page-manager,
+html.ytwfs-on ytd-watch-flexy,
+html.ytwfs-on #full-bleed-container,
+html.ytwfs-on #player-full-bleed-container,
+html.ytwfs-on #player-theater-container,
+html.ytwfs-on #columns,
+html.ytwfs-on #primary,
+html.ytwfs-on #primary-inner,
+html.ytwfs-on #player,
+html.ytwfs-on #player-container-outer,
+html.ytwfs-on #player-container-inner,
+html.ytwfs-on #player-container,
+html.ytwfs-on ytd-player,
+html.ytwfs-on ytd-player #container {
+  transform: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  perspective: none !important;
+  contain: none !important;
+  will-change: auto !important;
+  clip-path: none !important;
+  overflow: visible !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+}
+
+/* 3. The player becomes a borderless overlay filling the window */
+html.ytwfs-on #movie_player {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+  z-index: 2147483640 !important;
+}
+
+/* 4. Video keeps its aspect ratio (letterboxed, never stretched) */
+html.ytwfs-on #movie_player .html5-video-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+html.ytwfs-on #movie_player video.video-stream.html5-main-video {
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  object-fit: contain !important;
+}
+
+/* 5. Chrome that must not get in the way */
+html.ytwfs-on #masthead-container,
+html.ytwfs-on #cinematics-container,
+html.ytwfs-on ytd-miniplayer {
+  display: none !important;
+}
+
+/* 6. Our control-bar button */
+.ytwfs-button svg {
+  pointer-events: none;
+}
+html.ytwfs-on .ytwfs-button .ytwfs-icon {
+  fill: #ff0000 !important;
+}
